@@ -81,7 +81,7 @@ var MAP={
   "service1.title":[setText,".svc--match .svc__title"],"service1.en":[setText,".svc--match .svc__en"],"service1.points":[setList,".svc--match .dots"],
   "service2.title":[setText,".svc--sales .svc__title"],"service2.en":[setText,".svc--sales .svc__en"],"service2.points":[setList,".svc--sales .dots"],
   "service3.title":[setText,".svc--entrust .svc__title"],"service3.en":[setText,".svc--entrust .svc__en"],"service3.points":[setList,".svc--entrust .dots"],
-  "listings.title":[setText,"#lst-h"],
+  "listings.title":[setText,"#lst-h, [data-listings-title]"],
   "listings.sub":[setText,"#lst-h + .sec-sub"],
   "faq.title":[setText,"#faq-h"],"faq.sub":[setText,"#faq-h + .sec-sub"],
   "footer.team":[setText,".foot__team"],

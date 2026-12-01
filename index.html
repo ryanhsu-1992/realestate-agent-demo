@@ -549,6 +549,11 @@ button.menu__link{width:100%;font:inherit;color:inherit;text-align:left;cursor:p
 .topnav__menu a{display:flex;align-items:center;min-height:40px;padding:6px 12px;border-radius:10px;color:var(--foreground);font-weight:600;white-space:nowrap}
 .topnav__menu a:hover{background:var(--muted)}
 .topnav__menu a.is-hl{background:#FFF0C7}
+/* listings-nav-label:start */
+.topnav a,.topnav__btn{white-space:nowrap}
+@media (min-width:900px) and (max-width:1100px){.topnav a,.topnav__btn{padding-left:8px;padding-right:8px}}
+.menu__link span{overflow-wrap:anywhere}
+/* listings-nav-label:end */
 /* tax-calc:end */
 </style>
 <script>
@@ -574,7 +579,7 @@ window.SITE_CONFIG={
   <div class="wrap topbar__in">
     <a class="brand" href="#top" translate="no"><span class="brand__name">許津銓</span><span class="brand__team">住商不動產RM團隊</span></a>
     <nav class="topnav" aria-label="主要導覽">
-      <a href="#form">留下需求</a><a href="#services">服務</a><a href="#listings">精選案件</a><!-- topnav-faq:start -->
+      <a href="#form">留下需求</a><a href="#services">服務</a><a href="#listings" data-listings-title>好屋快尋約賞屋</a><!-- topnav-faq:start -->
       <div class="topnav__drop" data-nav-drop>
         <button type="button" class="topnav__btn" id="topnav-faq-btn" aria-expanded="false" aria-controls="topnav-faq-list" aria-haspopup="true">常見問題 <svg class="i i--chev" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
         <div class="topnav__menu" id="topnav-faq-list" role="menu" hidden>
@@ -597,7 +602,7 @@ window.SITE_CONFIG={
   <div class="menu__scrim" data-menu-close></div>
   <div class="menu__panel" role="dialog" aria-modal="true" aria-labelledby="menu-title">
     <div class="menu__head"><p class="menu__title" id="menu-title">選單</p><button type="button" class="menu__x" data-menu-close aria-label="關閉選單"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
-    <nav aria-label="頁面區塊"><ul class="menu__list"><li><a class="menu__link" href="#services" data-menu-link><img class="menu__ico" src="icons/handshake.webp" alt="" width="40" height="40" decoding="async"><span>服務</span></a></li><li><a class="menu__link" href="#listings" data-menu-link><img class="menu__ico" src="icons/house.webp" alt="" width="40" height="40" decoding="async"><span>精選案件</span></a></li><li><a class="menu__link" href="#form" data-menu-link><img class="menu__ico" src="icons/key.webp" alt="" width="40" height="40" decoding="async"><span>留下需求</span></a></li><!-- menu-faq:start -->
+    <nav aria-label="頁面區塊"><ul class="menu__list"><li><a class="menu__link" href="#services" data-menu-link><img class="menu__ico" src="icons/handshake.webp" alt="" width="40" height="40" decoding="async"><span>服務</span></a></li><li><a class="menu__link" href="#listings" data-menu-link><img class="menu__ico" src="icons/house.webp" alt="" width="40" height="40" decoding="async"><span data-listings-title>好屋快尋約賞屋</span></a></li><li><a class="menu__link" href="#form" data-menu-link><img class="menu__ico" src="icons/key.webp" alt="" width="40" height="40" decoding="async"><span>留下需求</span></a></li><!-- menu-faq:start -->
 <li>
         <button type="button" class="menu__link" id="menu-faq-btn" data-menu-acc aria-expanded="false" aria-controls="menu-faq-sub">
           <img class="menu__ico" src="icons/chat.webp" alt="" width="40" height="40" decoding="async"><span>常見問題</span>
@@ -1582,7 +1587,7 @@ addEventListener("keydown",function(e){ if(e.key==="Escape"&&!say.hidden){say.hi
 })();
 
 </script>
-<script src="sheet.js?v=20261123c"></script>
+<script src="sheet.js?v=20261201d"></script>
 <script src="tax-calc.js?v=20261201b" defer></script>
 </body>
 </html>
