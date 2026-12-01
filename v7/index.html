@@ -482,6 +482,52 @@ h1,h2,h3,h4{font-weight:400}
  .town__pause{display:none}
 }
 
+/* tax-calc:start */
+/* tax-calc */
+.txc{margin:0 0 14px;padding:18px 16px 20px;border:3px solid var(--foreground);border-radius:24px;box-shadow:0 8px 0 var(--foreground);background:var(--card);display:grid;gap:16px}
+.txc__head{display:grid;gap:8px}
+.txc__title{font-size:1.28rem}
+.txc__lead,.txc__hint,.txc__meta,.txc__legal,.txc__note,.txc__empty{font-size:14px;color:var(--muted-foreground);line-height:1.65}
+.txc__hint{display:block;font-weight:400}
+.txc__roles{display:flex;gap:8px}
+.txc__role{flex:1;min-height:44px;border:2px solid var(--foreground);border-radius:999px;background:transparent;color:inherit;font:inherit;font-weight:700;cursor:pointer}
+.txc__role[aria-selected="true"]{background:var(--foreground);color:var(--background)}
+.txc__grid{display:grid;gap:12px}
+@media (min-width:700px){.txc__grid--2{grid-template-columns:1fr 1fr}}
+.txc__check{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;line-height:1.55;margin:0}
+.txc__check input{width:22px;height:22px;margin:2px 0 0;flex:none;accent-color:var(--foreground)}
+.txc__more{border:1px solid var(--border);border-radius:var(--radius);padding:2px 14px 12px;background:var(--muted)}
+.txc__more>summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:8px;list-style:none}
+.txc__more>summary::-webkit-details-marker{display:none}
+.txc__more[open]>summary .i--chev{transform:rotate(180deg)}
+.txc__more .txc__grid{margin-top:4px}
+.txc__radios{display:flex;flex-wrap:wrap;gap:8px}
+.txc__radio{position:relative}
+.txc__radio input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.txc__radio span{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid var(--input);border-radius:999px;font-size:14.5px;background:var(--background)}
+.txc__radio input:checked+span{background:var(--primary);border-color:var(--primary);color:var(--primary-foreground)}
+.txc__radio input:focus-visible+span{outline:2.5px solid var(--ring);outline-offset:2px}
+.txc__unit{font-weight:500;color:var(--muted-foreground);font-size:13px}
+.txc__result{display:grid;gap:10px;padding:16px;border-radius:16px;border:1px solid var(--foreground);background:color-mix(in oklab,var(--primary) 6%,var(--card))}
+.txc__empty{margin:0}
+.txc__total-label{font-weight:700;font-size:15px}
+.txc__total{font-size:clamp(1.5rem,4vw,2rem);font-weight:700;letter-spacing:-.02em;line-height:1.2}
+.txc__list{display:grid;gap:0;margin:4px 0 0}
+.txc__row{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--border);align-items:flex-start}
+.txc__row:last-child{border-bottom:0}
+.txc__name{display:block;font-weight:700}
+.txc__note{display:block;font-size:13px;color:var(--muted-foreground);line-height:1.5}
+.txc__amt{font-weight:700;white-space:nowrap;text-align:right}
+.txc__disclaimer{font-weight:700;color:var(--foreground);background:var(--muted);padding:12px 14px;border-radius:var(--radius);margin:4px 0 0}
+.txc__cta{display:flex;flex-wrap:wrap;gap:8px}
+.txc__cta .btn{flex:1 1 auto;min-width:min(100%,220px)}
+.txc__legal{margin:0;font-size:13px}
+.txc__warn{color:var(--destructive);font-size:14px;display:grid;gap:4px;margin:0;padding-left:1.1em}
+.txc__callout{margin:0;padding:10px 12px;border-radius:10px;background:var(--muted);font-size:14px;line-height:1.65}
+.txc .field__err{min-height:0}
+@media (max-width:699px){.txc{border-width:2px;box-shadow:0 5px 0 var(--foreground);border-radius:20px}}
+.faq-group-h{margin:10px 2px 4px;font-size:16px;font-weight:700}
+/* tax-calc:end */
 </style>
 <script>
 /* ===== 試算表後台設定（全部空白＝使用網站內建內容，跟原本一模一樣） =====
@@ -831,7 +877,7 @@ window.SITE_CONFIG={
       <details class="qa reveal"><summary><span>想在桃園租房子，要注意什麼？ <span class="badge badge--sample">範本</span></span><svg class="i i--chev" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary><div class="qa__a"><p>看屋時可先確認屋況、家具家電、管理費是否另計，以及是否可養寵物。簽約前請看清楚租期、押金、提前終止和修復責任。這則是範本說明，實際條件依各物件不同，歡迎用 <a href="https://line.me/R/oaMessage/@652ddpuz/?text=" target="_blank" rel="noopener">LINE</a> 或電話告訴我需求，我再幫您篩選。</p></div></details>
     </div>
     <div class="faq-panel" role="tabpanel" id="faq-panel-tax" aria-labelledby="faq-tab-tax" hidden>
-      <details class="qa reveal"><summary><span>買房、賣房會有哪些稅費？ <span class="badge badge--sample">範本</span></span><svg class="i i--chev" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary><div class="qa__a"><p>買方常見有契稅、印花稅、代書費；賣方則可能會碰到土地增值稅，以及依取得時點適用的房地合一稅或舊制所得稅，還要看持有期間與是否自住。持有房屋期間通常也有房屋稅、地價稅。租賃則要留意租金所得，或租金支出扣除等規定。這則是範本說明，實際稅額與能否適用優惠，請洽代書或會計師。需要我依您的物件先整理一張費用清單，歡迎用 <a href="https://line.me/R/oaMessage/@652ddpuz/?text=" target="_blank" rel="noopener">LINE</a> 或電話找我。</p></div></details>
+      <details class="qa reveal"><summary><span>買房、賣房會有哪些稅費？ <span class="badge badge--sample">範本</span></span><svg class="i i--chev" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary><div class="qa__a"><p>買方常見有契稅、印花稅、代書費；賣方則可能會碰到土地增值稅，以及依取得時點適用的房地合一稅或舊制所得稅，還要看持有期間與是否自住。持有房屋期間通常也有房屋稅、地價稅。租賃則要留意租金所得，或租金支出扣除等規定。也可以先到「工具」分頁用<a href="#tax-calc">稅費試算表</a>估算買賣常見稅費。這則是範本說明，實際稅額與能否適用優惠，請洽代書或會計師。需要我依您的物件先整理一張費用清單，歡迎用 <a href="https://line.me/R/oaMessage/@652ddpuz/?text=" target="_blank" rel="noopener">LINE</a> 或電話找我。</p></div></details>
       <details class="qa reveal"><summary><span>什麼是房地合一稅？ <span class="badge badge--sample">範本</span></span><svg class="i i--chev" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary><div class="qa__a"><p>出售房屋及其坐落土地的所得，依取得時點可能適用「房地合一」新制或舊制。大致而言，民國 105 年 1 月 1 日以後取得的房地，多半要在所有權移轉登記後的法定期限內，另行申報房地合一稅，不併入當年五月的綜合所得稅。稅額會受持有期間、是否符合自住條件、買進成本與必要費用影響；符合條件的自住，也可能有免稅額或優惠規定。這則是範本說明，個別案件怎麼算，請洽代書或會計師。</p></div></details>
       <details class="qa reveal"><summary><span>什麼是土地增值稅？ <span class="badge badge--sample">範本</span></span><svg class="i i--chev" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary><div class="qa__a"><p>土地所有權移轉時（一般是賣掉時），賣方通常要依土地漲價總數額申報繳納土地增值稅。計算是看公告土地現值的漲幅，不是房屋成交價本身。符合自用住宅用地等法定條件者，可能適用較優惠的課徵方式，也有重購退稅等規定。這則是範本說明，是否符合優惠、應納多少，請洽代書或土地所在地的稅捐稽徵機關。</p></div></details>
       <details class="qa reveal"><summary><span>買房子要繳契稅嗎？ <span class="badge badge--sample">範本</span></span><svg class="i i--chev" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary><div class="qa__a"><p>買方在房屋所有權移轉時，常見要申報繳納契稅。已開徵土地增值稅地區的土地，土地本身通常不再課契稅。申報期限與應納稅額依契稅條例和申報契價計算。這則是範本說明，實際金額與期限請洽代書確認。</p></div></details>
@@ -839,13 +885,190 @@ window.SITE_CONFIG={
       <details class="qa reveal"><summary><span>租屋的租金或稅費，報稅時可以扣除嗎？ <span class="badge badge--sample">範本</span></span><svg class="i i--chev" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary><div class="qa__a"><p>在國內租屋供自住的承租人，申報綜合所得稅時，符合條件者可列報房屋租金支出扣除，但有資格限制與每年扣除上限，例如名下另有房屋、或所得適用較高稅率等情形，可能就不能扣。房東收到的租金則屬租賃所得，要依法申報。這則是範本說明，能否扣除、要準備哪些證明，請洽會計師或國稅局；也可以先用 <a href="https://line.me/R/oaMessage/@652ddpuz/?text=" target="_blank" rel="noopener">LINE</a> 問我要準備什麼資料。</p></div></details>
     </div>
     <div class="faq-panel" role="tabpanel" id="faq-panel-tools" aria-labelledby="faq-tab-tools" hidden>
+<!-- tax-calc:start -->
+<div class="txc" id="tax-calc" data-role="seller">
+  <div class="txc__head">
+    <h3 class="txc__title">自售工具：稅費試算表</h3>
+    <p class="txc__lead">買賣時常見要準備的稅和費用，可以先在這裡估算。數字只在你現在這支手機或電腦上計算，不會送到任何地方。不確定怎麼填，可先按「帶入示例數字」看一次算法，或直接用 LINE 問我。</p>
+    <p><button type="button" class="btn btn--outline" id="txc-sample">帶入示例數字</button></p>
+  </div>
+  <div class="txc__roles" role="tablist" aria-label="試算身份">
+    <button type="button" class="txc__role" data-txc-role="seller" role="tab" id="txc-tab-seller" aria-controls="txc-pane-seller" aria-selected="true">我是賣方</button>
+    <button type="button" class="txc__role" data-txc-role="buyer" role="tab" id="txc-tab-buyer" aria-controls="txc-pane-buyer" aria-selected="false" tabindex="-1">我是買方</button>
+  </div>
+  <div class="txc__grid txc__grid--2">
+    <div class="field">
+      <label class="label" for="txc-price">成交總價 <span class="txc__unit">萬元</span></label>
+      <span class="txc__hint" id="txc-price-hint">請填實際或預計成交的總價，例如 1200。</span>
+      <input class="input" id="txc-price" type="text" inputmode="decimal" autocomplete="off" enterkeyhint="next" aria-describedby="txc-price-hint txc-price-err">
+      <p class="field__err" id="txc-price-err" role="alert"></p>
+    </div>
+  </div>
+
+  <div id="txc-pane-seller" data-txc-pane="seller" role="tabpanel" aria-labelledby="txc-tab-seller">
+    <fieldset class="field">
+      <legend class="label">取得時點</legend>
+      <span class="txc__hint">以所有權移轉登記日為準。民國 105 年 1 月 1 日以後取得，適用房地合一稅。</span>
+      <div class="txc__radios">
+        <label class="txc__radio"><input type="radio" name="txc-regime" id="txc-regime-new" value="new" checked><span>105/1/1 以後（房地合一）</span></label>
+        <label class="txc__radio"><input type="radio" name="txc-regime" id="txc-regime-old" value="old"><span>105/1/1 以前（舊制）</span></label>
+      </div>
+    </fieldset>
+    <div class="txc__grid txc__grid--2">
+      <div class="field">
+        <label class="label" for="txc-cost">購入成本 <span class="txc__unit">萬元</span></label>
+        <span class="txc__hint" id="txc-cost-hint">買賣取得就填當時買價；繼承或受贈的算法不同，本表不適用。</span>
+        <input class="input" id="txc-cost" type="text" inputmode="decimal" autocomplete="off" aria-describedby="txc-cost-hint txc-cost-err">
+        <p class="field__err" id="txc-cost-err" role="alert"></p>
+      </div>
+      <div class="field">
+        <label class="label" for="txc-cgt-fee">可舉證費用 <span class="txc__unit">萬元，選填</span></label>
+        <span class="txc__hint" id="txc-cgt-fee-hint">仲介費、代書費、廣告費等有單據的支出。留空時，先按成交價 3%、上限 30 萬元推計。</span>
+        <input class="input" id="txc-cgt-fee" type="text" inputmode="decimal" autocomplete="off" aria-describedby="txc-cgt-fee-hint txc-cgt-fee-err">
+        <p class="field__err" id="txc-cgt-fee-err" role="alert"></p>
+      </div>
+      <div class="field">
+        <label class="label" for="txc-hold">房地持有期間</label>
+        <span class="txc__hint" id="txc-hold-hint">從買進登記日算到賣出登記日。境內居住個人適用以下稅率。</span>
+        <select class="input" id="txc-hold" aria-describedby="txc-hold-hint">
+          <option value="2">2 年以內（稅率 45%）</option>
+          <option value="5">超過 2 年、未逾 5 年（稅率 35%）</option>
+          <option value="10" selected>超過 5 年、未逾 10 年（稅率 20%）</option>
+          <option value="10+">超過 10 年（稅率 15%）</option>
+        </select>
+      </div>
+      <div class="field">
+        <label class="label" for="txc-sell-agent">仲介服務費率 <span class="txc__unit">%</span></label>
+        <span class="txc__hint" id="txc-sell-agent-hint">業界賣方常見約 4%，可改成實際約定。法定上限是買賣雙方合計不超過成交價 6%，可以議價。</span>
+        <input class="input" id="txc-sell-agent" type="text" inputmode="decimal" autocomplete="off" value="4" aria-describedby="txc-sell-agent-hint txc-sell-agent-err">
+        <p class="field__err" id="txc-sell-agent-err" role="alert"></p>
+      </div>
+      <div class="field">
+        <label class="label" for="txc-sell-notary">代書費 <span class="txc__unit">元，選填</span></label>
+        <span class="txc__hint" id="txc-sell-notary-hint">常見大約 8,000 到 15,000 元，依與地政士的約定。</span>
+        <input class="input" id="txc-sell-notary" type="text" inputmode="decimal" autocomplete="off" placeholder="例如 12000" aria-describedby="txc-sell-notary-hint txc-sell-notary-err">
+        <p class="field__err" id="txc-sell-notary-err" role="alert"></p>
+      </div>
+    </div>
+    <label class="txc__check"><input type="checkbox" id="txc-self"><span>符合房地合一自住優惠（本人、配偶或未成年子女設籍，持有並居住連續滿 6 年；交易前 6 年沒有出租、營業，也沒用過這項優惠）。符合時，課稅所得 400 萬元以內免稅，超過部分稅率 10%。</span></label>
+    <label class="txc__check"><input type="checkbox" id="txc-involuntary"><span>因調職、非自願離職等財政部公告的非自願因素出售，且持有 5 年以下（稅率改為 20%）。</span></label>
+  </div>
+
+  <div id="txc-pane-buyer" data-txc-pane="buyer" role="tabpanel" aria-labelledby="txc-tab-buyer" hidden>
+    <div class="txc__grid txc__grid--2">
+      <div class="field">
+        <label class="label" for="txc-house-value">房屋評定現值 <span class="txc__unit">萬元</span></label>
+        <span class="txc__hint" id="txc-house-value-hint">在房屋稅單上，用來算契稅。已開徵土地增值稅的土地本身不再課契稅。</span>
+        <input class="input" id="txc-house-value" type="text" inputmode="decimal" autocomplete="off" aria-describedby="txc-house-value-hint txc-house-value-err">
+        <p class="field__err" id="txc-house-value-err" role="alert"></p>
+      </div>
+      <div class="field">
+        <label class="label" for="txc-land-declare">土地申報地價總額 <span class="txc__unit">萬元，選填</span></label>
+        <span class="txc__hint" id="txc-land-declare-hint">用來估算土地登記費。可看土地謄本上的申報地價。</span>
+        <input class="input" id="txc-land-declare" type="text" inputmode="decimal" autocomplete="off" aria-describedby="txc-land-declare-hint txc-land-declare-err">
+        <p class="field__err" id="txc-land-declare-err" role="alert"></p>
+      </div>
+      <div class="field">
+        <label class="label" for="txc-titles">權狀張數</label>
+        <span class="txc__hint" id="txc-titles-hint">書狀費每張 80 元。土地、建物各一張就填 2。</span>
+        <input class="input" id="txc-titles" type="number" inputmode="numeric" min="0" step="1" value="2" aria-describedby="txc-titles-hint">
+      </div>
+      <div class="field">
+        <label class="label" for="txc-buy-agent">仲介服務費率 <span class="txc__unit">%</span></label>
+        <span class="txc__hint" id="txc-buy-agent-hint">業界買方常見約 2%，可改成實際約定。雙方合計不得超過成交價 6%。</span>
+        <input class="input" id="txc-buy-agent" type="text" inputmode="decimal" autocomplete="off" value="2" aria-describedby="txc-buy-agent-hint txc-buy-agent-err">
+        <p class="field__err" id="txc-buy-agent-err" role="alert"></p>
+      </div>
+      <div class="field">
+        <label class="label" for="txc-buy-notary">代書費 <span class="txc__unit">元，選填</span></label>
+        <span class="txc__hint" id="txc-buy-notary-hint">常見大約 8,000 到 15,000 元，依與地政士的約定。</span>
+        <input class="input" id="txc-buy-notary" type="text" inputmode="decimal" autocomplete="off" placeholder="例如 12000" aria-describedby="txc-buy-notary-hint txc-buy-notary-err">
+        <p class="field__err" id="txc-buy-notary-err" role="alert"></p>
+      </div>
+    </div>
+  </div>
+
+  <details class="txc__more" id="txc-land-details">
+    <summary>土地增值稅（選填，數字在土地謄本或稅單上）<svg class="i i--chev" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+    <p class="txc__hint">土地增值稅看的是公告土地現值的漲幅，不是房屋成交價。買方估算印花稅時，也會用到「本次公告土地現值」。</p>
+    <div class="txc__grid txc__grid--2">
+      <div class="field">
+        <label class="label" for="txc-land-now">本次公告土地現值總額 <span class="txc__unit">萬元</span></label>
+        <span class="txc__hint" id="txc-land-now-hint">簽約當期的公告土地現值 × 持分面積。可請代書或用 LINE 把謄本傳給我幫你看。</span>
+        <input class="input" id="txc-land-now" type="text" inputmode="decimal" autocomplete="off" aria-describedby="txc-land-now-hint">
+      </div>
+      <div class="field">
+        <label class="label" for="txc-land-prev">前次移轉現值總額 <span class="txc__unit">萬元</span></label>
+        <span class="txc__hint" id="txc-land-prev-hint">土地謄本上的前次移轉現值或原規定地價，先填尚未調物價的數字。</span>
+        <input class="input" id="txc-land-prev" type="text" inputmode="decimal" autocomplete="off" aria-describedby="txc-land-prev-hint">
+      </div>
+      <div class="field">
+        <label class="label" for="txc-cpi">物價指數 <span class="txc__unit">%</span></label>
+        <span class="txc__hint" id="txc-cpi-hint">依前次移轉年月查稅務局公告。不確定可先填 100，這樣算出來的稅可能偏高。</span>
+        <input class="input" id="txc-cpi" type="text" inputmode="decimal" autocomplete="off" value="100" aria-describedby="txc-cpi-hint txc-cpi-err">
+        <p class="field__err" id="txc-cpi-err" role="alert"></p>
+      </div>
+      <div class="field">
+        <label class="label" for="txc-improve">改良土地費用 <span class="txc__unit">萬元，選填</span></label>
+        <span class="txc__hint" id="txc-improve-hint">例如已繳的工程受益費、土地重劃費用。</span>
+        <input class="input" id="txc-improve" type="text" inputmode="decimal" autocomplete="off" aria-describedby="txc-improve-hint">
+      </div>
+      <div class="field">
+        <label class="label" for="txc-land-hold">土地持有年限</label>
+        <span class="txc__hint" id="txc-land-hold-hint">持有超過 20、30、40 年，一般用地稅率會再減徵。</span>
+        <select class="input" id="txc-land-hold" aria-describedby="txc-land-hold-hint">
+          <option value="20" selected>未超過 20 年</option>
+          <option value="30">超過 20 年、未逾 30 年</option>
+          <option value="40">超過 30 年、未逾 40 年</option>
+          <option value="40+">超過 40 年</option>
+        </select>
+      </div>
+    </div>
+    <label class="txc__check"><input type="checkbox" id="txc-land-self"><span>符合自用住宅用地優惠稅率 10%（本人、配偶或直系親屬在此設籍，出售前一年內沒有出租或營業，並符合面積等條件；一生一次，或另符合一生一屋規定）。</span></label>
+  </details>
+
+  <details class="txc__more" id="txc-more-details">
+    <summary>房屋稅、地價稅按日分攤（選填）<svg class="i i--chev" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+    <p class="txc__hint">這不是稅法規定誰必須繳哪一段，實務上常依交屋日按日分攤，一切以契約為準。房屋稅課稅期間是每年 7 月 1 日到隔年 6 月 30 日；地價稅是日曆年。</p>
+    <div class="txc__grid txc__grid--2">
+      <div class="field">
+        <label class="label" for="txc-house-tax">年繳房屋稅 <span class="txc__unit">元</span></label>
+        <input class="input" id="txc-house-tax" type="text" inputmode="decimal" autocomplete="off">
+      </div>
+      <div class="field">
+        <label class="label" for="txc-land-tax">年繳地價稅 <span class="txc__unit">元</span></label>
+        <input class="input" id="txc-land-tax" type="text" inputmode="decimal" autocomplete="off">
+      </div>
+      <div class="field">
+        <label class="label" for="txc-close">預計交屋日</label>
+        <input class="input" id="txc-close" type="date" autocomplete="off">
+      </div>
+    </div>
+  </details>
+
+  <div class="txc__result" id="txc-result" aria-live="polite">
+    <p class="txc__empty">填成交總價後，就會在這裡算出買賣雙方常見的稅和費用。</p>
+  </div>
+</div>
+<!-- tax-calc:end -->
       <details class="qa reveal"><summary><span>有沒有房貸試算可以參考？ <span class="badge badge--sample">範本</span></span><svg class="i i--chev" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary><div class="qa__a"><p>只要有房屋總價、想貸的成數和年限，就能粗估每月大致要繳多少。網站上的試算說明目前是範本，還沒接上正式試算工具。您可以直接用 <a href="https://line.me/R/oaMessage/@652ddpuz/?text=" target="_blank" rel="noopener">LINE</a> 把條件傳給我，我再幫您算一個參考範圍；實際月付仍以銀行核貸為準。</p></div></details>
-      <details class="qa reveal"><summary><span>想先抓買房總預算，可以怎麼算？ <span class="badge badge--sample">範本</span></span><svg class="i i--chev" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary><div class="qa__a"><p>除了房屋總價，通常還要預留自備款、貸款月付、過戶時的代書費與規費，以及入住後的管理費等。買賣相關稅費會因物件和身份而異，說明請看「稅務」分頁。這則是範本說明，歡迎用 <a href="https://line.me/R/oaMessage/@652ddpuz/?text=" target="_blank" rel="noopener">LINE</a> 把總價和想貸的成數告訴我，我再幫您抓一個參考範圍。</p></div></details>
+      <details class="qa reveal"><summary><span>想先抓買房總預算，可以怎麼算？ <span class="badge badge--sample">範本</span></span><svg class="i i--chev" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary><div class="qa__a"><p>除了房屋總價，通常還要預留自備款、貸款月付、過戶時的代書費與規費，以及入住後的管理費等。買賣相關稅費會因物件和身份而異，可先用「工具」分頁的<a href="#tax-calc">稅費試算表</a>估算，或看「稅務」分頁說明。這則是範本說明，歡迎用 <a href="https://line.me/R/oaMessage/@652ddpuz/?text=" target="_blank" rel="noopener">LINE</a> 把總價和想貸的成數告訴我，我再幫您抓一個參考範圍。</p></div></details>
     </div>
     <div class="faq-panel" role="tabpanel" id="faq-panel-qa" aria-labelledby="faq-tab-qa" hidden>
       <details class="qa reveal"><summary><span>人不在桃園，或不方便常常來看屋，怎麼配合？</span><svg class="i i--chev" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary><div class="qa__a"><p>可以先用電話或 LINE 溝通需求，我再依條件幫您篩選、說明現況，必要時補照片或視訊。真正合適再安排看屋，減少來回奔波。</p></div></details>
       <details class="qa reveal"><summary><span>看屋或委託，需要先收費嗎？ <span class="badge badge--sample">範本</span></span><svg class="i i--chev" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary><div class="qa__a"><p>一般來看屋、詢問行情或先了解委託方式，都不需要先付諮詢費。若進入買賣或租賃委託，服務費會在簽約前明白說明。這則是範本說明，細節歡迎直接問我。</p></div></details>
-    </div>
+    <!-- tax-safety-faq:start -->
+      <h3 class="faq-group-h" id="faq-safety">交易安全須知</h3>
+      <details class="qa reveal"><summary><span>什麼是履約保證或價金信託？為什麼建議用？ <span class="badge badge--sample">範本</span></span><svg class="i i--chev" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary><div class="qa__a"><p>買賣的價金可以放進銀行或建經公司的專戶，依契約條件再撥給賣方，比較不會直接匯到個人帳戶後發生糾紛或詐騙。這不是每一筆交易都強制要做，但很常被建議採用。專戶名稱、撥款條件和費用，請在簽約前看清楚。細節有問題，歡迎用 <a href="https://line.me/R/oaMessage/@652ddpuz/?text=" target="_blank" rel="noopener">LINE</a> 問我。</p></div></details>
+      <details class="qa reveal"><summary><span>簽約前為什麼要先查謄本、確認產權？ <span class="badge badge--sample">範本</span></span><svg class="i i--chev" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary><div class="qa__a"><p>土地和建物登記謄本可以查所有權人是誰、面積和權利範圍，以及有沒有抵押權、查封、預告登記或其他限制。建議用最新謄本核對，不要只看舊的權狀影本。發現登記名義、面積或他項權利和說明不一樣，先問清楚再簽約。需要的話，我可以陪你一起看。</p></div></details>
+      <details class="qa reveal"><summary><span>簽約前一定要看不動產說明書嗎？ <span class="badge badge--sample">範本</span></span><svg class="i i--chev" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary><div class="qa__a"><p>如果是透過經紀業買賣，經紀人應在簽訂買賣契約前，把不動產說明書向雙方說明並交付，相關的人也要簽章；說明書會視為契約的一部分。請看清楚屋況、權利關係、法定用途和重要事項，有疑問先問再簽名。這則是範本說明，實際文件以該案件為準。</p></div></details>
+      <details class="qa reveal"><summary><span>定金、斡旋金和要約書有什麼不同？ <span class="badge badge--sample">範本</span></span><svg class="i i--chev" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary><div class="qa__a"><p>要約書是買方向賣方提出的購買條件，還沒成立買賣契約。斡旋金是實務上交給仲介、請他去跟賣方議價的款項，不是民法裡的固定名詞，沒成交時應依書面約定退還；一旦賣方承諾，常會轉成定金。定金依民法規定，可能發生沒收或加倍返還等效果。任何款項都要先看書面怎麼寫，再決定要不要付。</p></div></details>
+      <details class="qa reveal"><summary><span>怎樣避免買賣房屋時遇到匯款詐騙？ <span class="badge badge--sample">範本</span></span><svg class="i i--chev" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary><div class="qa__a"><p>不要只因為一通臨時電話、陌生 LINE 或簡訊，就改匯到新的帳戶。帳戶、金額若有變動，請向原本聯繫的仲介或代書用你已經確認過的電話再問一次。本網站的官方 LINE 是 @652ddpuz，不會要你提供密碼、驗證碼，也不會要你把款項匯到私人帳戶。有懷疑先停下來，歡迎用 <a href="https://line.me/R/oaMessage/@652ddpuz/?text=" target="_blank" rel="noopener">LINE</a> 或電話跟我確認。</p></div></details>
+      <details class="qa reveal"><summary><span>交屋點交時要注意什麼？ <span class="badge badge--sample">範本</span></span><svg class="i i--chev" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary><div class="qa__a"><p>建議雙方會同點交，核對屋況、約定留下的設備與配件、鑰匙、門禁、管理室資料，以及水電瓦斯、管理費是否已結清。未登記的增建、漏水或需修繕的項目，應寫進點交清單並簽名。發現和契約不一樣的地方，當場記錄，再依契約處理。</p></div></details>
+      <details class="qa reveal"><summary><span>可以用實價登錄自己先查行情嗎？ <span class="badge badge--sample">範本</span></span><svg class="i i--chev" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary><div class="qa__a"><p>可以。內政部「不動產交易實價查詢服務網」有公開的成交資料，適合作為看屋、議價前的參考。實價登錄是已經成交的紀錄，物件條件、屋況、樓層和成交時間都不完全相同，不能直接當成這一戶的成交價。網站「桃園行情」也可以先看各區參考，實際怎麼開價或出價，歡迎用 <a href="https://line.me/R/oaMessage/@652ddpuz/?text=" target="_blank" rel="noopener">LINE</a> 一起討論。</p></div></details>
+      <details class="qa reveal"><summary><span>簽委託銷售契約前，應注意什麼？ <span class="badge badge--sample">範本</span></span><svg class="i i--chev" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary><div class="qa__a"><p>委託仲介賣屋，應簽訂符合內政部「應記載及不得記載事項」的不動產委託銷售契約書。請先看清楚是一般委託還是專任委託、委託期限、服務報酬怎麼算、提前終止怎麼處理。仲介向買賣雙方收取的報酬，合計不得超過實際成交價 6%，這是上限、不是固定比率，可以事先談妥並寫進契約。有條款看不懂，簽約前歡迎用 <a href="https://line.me/R/oaMessage/@652ddpuz/?text=" target="_blank" rel="noopener">LINE</a> 一起看。</p></div></details>
+<!-- tax-safety-faq:end -->
+</div>
     <div class="faq-panel" role="tabpanel" id="faq-panel-partners" aria-labelledby="faq-tab-partners" hidden>
       <details class="qa reveal"><summary><span>買好房子後，可以介紹裝修或室內設計嗎？ <span class="badge badge--sample">範本</span></span><svg class="i i--chev" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary><div class="qa__a"><p>可以。若您成交後需要裝修、格局調整或室內設計，我可以依情況介紹配合的廠商，讓交屋到入住比較順。這則是範本說明，合作對象會再依實際需求介紹。歡迎用 <a href="https://line.me/R/oaMessage/@652ddpuz/?text=" target="_blank" rel="noopener">LINE</a> 告訴我您的想法。</p></div></details>
       <details class="qa reveal"><summary><span>需要搬家或清潔，也可以一起協助嗎？ <span class="badge badge--sample">範本</span></span><svg class="i i--chev" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary><div class="qa__a"><p>可以先跟我說搬家時間、樓層和大致需求，我再協助介紹介認的搬家或清潔服務。這則是範本說明，歡迎用 <a href="https://line.me/R/oaMessage/@652ddpuz/?text=" target="_blank" rel="noopener">LINE</a> 或電話聯絡。</p></div></details>
@@ -1027,6 +1250,21 @@ filt();
     });
     if(focus){ tab.focus(); try{ tab.scrollIntoView({inline:"center",block:"nearest",behavior:reduce?"auto":"smooth"}); }catch(e){} }
   }
+  function selectByHash(){
+    var h=(location.hash||"").replace(/^#/,"");
+    if(!h)return;
+    if(h==="tax-calc"){
+      var t=document.getElementById("faq-tab-tools");
+      if(t)select(t);
+      var el=document.getElementById("tax-calc");
+      if(el) setTimeout(function(){try{el.scrollIntoView({behavior:reduce?"auto":"smooth",block:"start"});}catch(e){}},40);
+      return;
+    }
+    var m=h.match(/^faq-(buy|rent|tax|tools|qa|partners)$/);
+    if(!m)return;
+    var t=document.getElementById("faq-tab-"+m[1]);
+    if(t){select(t); var sec=document.getElementById("faq"); if(sec) setTimeout(function(){try{sec.scrollIntoView({behavior:reduce?"auto":"smooth",block:"start"});}catch(e){}},40);}
+  }
   tabs.forEach(function(t){
     t.addEventListener("click",function(){select(t)});
     t.addEventListener("keydown",function(e){
@@ -1039,6 +1277,8 @@ filt();
       e.preventDefault(); select(n,true);
     });
   });
+  selectByHash();
+  addEventListener("hashchange",selectByHash);
 })();
 
 /* ---------- unsaved-changes guard ---------- */
@@ -1217,5 +1457,6 @@ addEventListener("keydown",function(e){ if(e.key==="Escape"&&!say.hidden){say.hi
 
 </script>
 <script src="../sheet.js?v=20261123c"></script>
+<script src="../tax-calc.js?v=20261201" defer></script>
 </body>
 </html>
