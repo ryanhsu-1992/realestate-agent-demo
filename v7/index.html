@@ -527,6 +527,28 @@ h1,h2,h3,h4{font-weight:400}
 .txc .field__err{min-height:0}
 @media (max-width:699px){.txc{border-width:2px;box-shadow:0 5px 0 var(--foreground);border-radius:20px}}
 .faq-group-h{margin:10px 2px 4px;font-size:16px;font-weight:700}
+/* menu FAQ accordion + desktop dropdown */
+button.menu__link{width:100%;font:inherit;color:inherit;text-align:left;cursor:pointer;background:inherit}
+.menu__link .menu__chev{margin-left:auto;flex:none;width:1.2em;height:1.2em;transition:transform .2s var(--ease)}
+.menu__link[aria-expanded="true"] .menu__chev{transform:rotate(180deg)}
+.menu__sub{display:grid;gap:6px;list-style:none;margin:6px 0 2px;padding:0 0 0 28px}
+.menu__sub[hidden]{display:none}
+.menu__sublink{display:flex;align-items:center;min-height:44px;padding:6px 14px;border:2px solid var(--foreground);border-radius:14px;background:#F3FAF8;box-shadow:0 3px 0 var(--foreground);text-decoration:none;font-weight:600;font-size:15px;line-height:1.3;color:inherit;transition:transform .2s var(--ease),background-color .2s}
+.menu__sublink:hover{transform:translateY(-1px)}
+.menu__sublink:focus-visible{outline:2.5px solid var(--ring);outline-offset:2px}
+.menu__sublink--hl{background:#FFF0C7;font-weight:700}
+#faq,#faq-safety,#tax-calc,.faq-tabs{scroll-margin-top:84px}
+
+.topnav__drop{position:relative}
+.topnav__btn{display:inline-flex;align-items:center;gap:4px;font:inherit;font-size:14.5px;padding:10px 12px;border:0;border-radius:8px;background:transparent;color:var(--muted-foreground);cursor:pointer}
+.topnav__btn:hover,.topnav__btn[aria-expanded="true"]{color:var(--foreground);background:var(--muted)}
+.topnav__btn .i--chev{width:1em;height:1em;transition:transform .2s}
+.topnav__btn[aria-expanded="true"] .i--chev{transform:rotate(180deg)}
+.topnav__menu{position:absolute;top:calc(100% + 4px);right:0;min-width:198px;padding:8px;border:2px solid var(--foreground);border-radius:16px;background:var(--background);box-shadow:0 8px 0 var(--foreground);display:grid;gap:2px;z-index:45}
+.topnav__menu[hidden]{display:none}
+.topnav__menu a{display:flex;align-items:center;min-height:40px;padding:6px 12px;border-radius:10px;color:var(--foreground);font-weight:600;white-space:nowrap}
+.topnav__menu a:hover{background:var(--muted)}
+.topnav__menu a.is-hl{background:#FFF0C7}
 /* tax-calc:end */
 </style>
 <script>
@@ -552,7 +574,22 @@ window.SITE_CONFIG={
   <div class="wrap topbar__in">
     <a class="brand" href="#top" translate="no"><span class="brand__name">許津銓</span><span class="brand__team">住商不動產RM團隊</span></a>
     <nav class="topnav" aria-label="主要導覽">
-      <a href="#form">留下需求</a><a href="#services">服務</a><a href="#listings">精選案件</a><a href="#faq">常見問題</a>
+      <a href="#form">留下需求</a><a href="#services">服務</a><a href="#listings">精選案件</a><!-- topnav-faq:start -->
+      <div class="topnav__drop" data-nav-drop>
+        <button type="button" class="topnav__btn" id="topnav-faq-btn" aria-expanded="false" aria-controls="topnav-faq-list" aria-haspopup="true">常見問題 <svg class="i i--chev" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="topnav__menu" id="topnav-faq-list" role="menu" hidden>
+          <a href="#faq-buy" role="menuitem" data-faq-jump="buy">買賣</a>
+          <a href="#faq-rent" role="menuitem" data-faq-jump="rent">租賃</a>
+          <a href="#faq-tax" role="menuitem" data-faq-jump="tax">稅務</a>
+          <a href="#faq-tools" role="menuitem" data-faq-jump="tools">工具</a>
+          <a href="#tax-calc" role="menuitem" data-faq-jump="tax-calc" class="is-hl">稅費試算</a>
+          <a href="#faq-qa" role="menuitem" data-faq-jump="qa">Q&amp;A</a>
+          <a href="#faq-safety" role="menuitem" data-faq-jump="faq-safety">交易安全須知</a>
+          <a href="#faq-partners" role="menuitem" data-faq-jump="partners">廠商合作</a>
+        </div>
+      </div>
+      <!-- topnav-faq:end -->
+
     </nav>
     <a class="btn btn--primary btn--sm topbar__call" href="tel:0983553849"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.6 3.5h2.9l1.5 4.1-2.1 1.5a12 12 0 0 0 6 6l1.5-2.1 4.1 1.5v2.9a2 2 0 0 1-2.2 2A16.4 16.4 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2Z"/></svg><span>0983-553-849</span></a><button type="button" class="burger" aria-label="開啟選單" aria-expanded="false" aria-controls="site-menu" data-menu-toggle><svg class="i i--menu" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path class="l1" d="M4 7h16"/><path class="l2" d="M4 12h16"/><path class="l3" d="M4 17h16"/></svg></button>
   </div>
@@ -560,7 +597,25 @@ window.SITE_CONFIG={
   <div class="menu__scrim" data-menu-close></div>
   <div class="menu__panel" role="dialog" aria-modal="true" aria-labelledby="menu-title">
     <div class="menu__head"><p class="menu__title" id="menu-title">選單</p><button type="button" class="menu__x" data-menu-close aria-label="關閉選單"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
-    <nav aria-label="頁面區塊"><ul class="menu__list"><li><a class="menu__link" href="#services" data-menu-link><img class="menu__ico" src="../icons/handshake.webp" alt="" width="40" height="40" decoding="async"><span>服務</span></a></li><li><a class="menu__link" href="#listings" data-menu-link><img class="menu__ico" src="../icons/house.webp" alt="" width="40" height="40" decoding="async"><span>精選案件</span></a></li><li><a class="menu__link" href="#form" data-menu-link><img class="menu__ico" src="../icons/key.webp" alt="" width="40" height="40" decoding="async"><span>留下需求</span></a></li><li><a class="menu__link" href="#faq" data-menu-link><img class="menu__ico" src="../icons/chat.webp" alt="" width="40" height="40" decoding="async"><span>常見問題</span></a></li><li><a class="menu__link" href="#contact" data-menu-link><img class="menu__ico" src="../icons/phone.webp" alt="" width="40" height="40" decoding="async"><span>聯絡</span></a></li></ul></nav>
+    <nav aria-label="頁面區塊"><ul class="menu__list"><li><a class="menu__link" href="#services" data-menu-link><img class="menu__ico" src="../icons/handshake.webp" alt="" width="40" height="40" decoding="async"><span>服務</span></a></li><li><a class="menu__link" href="#listings" data-menu-link><img class="menu__ico" src="../icons/house.webp" alt="" width="40" height="40" decoding="async"><span>精選案件</span></a></li><li><a class="menu__link" href="#form" data-menu-link><img class="menu__ico" src="../icons/key.webp" alt="" width="40" height="40" decoding="async"><span>留下需求</span></a></li><!-- menu-faq:start -->
+<li>
+        <button type="button" class="menu__link" id="menu-faq-btn" data-menu-acc aria-expanded="false" aria-controls="menu-faq-sub">
+          <img class="menu__ico" src="../icons/chat.webp" alt="" width="40" height="40" decoding="async"><span>常見問題</span>
+          <svg class="i i--chev menu__chev" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <ul class="menu__sub" id="menu-faq-sub" hidden>
+          <li><a class="menu__sublink" href="#faq-buy" data-menu-link data-faq-jump="buy">買賣</a></li>
+          <li><a class="menu__sublink" href="#faq-rent" data-menu-link data-faq-jump="rent">租賃</a></li>
+          <li><a class="menu__sublink" href="#faq-tax" data-menu-link data-faq-jump="tax">稅務</a></li>
+          <li><a class="menu__sublink" href="#faq-tools" data-menu-link data-faq-jump="tools">工具</a></li>
+          <li><a class="menu__sublink menu__sublink--hl" href="#tax-calc" data-menu-link data-faq-jump="tax-calc">稅費試算</a></li>
+          <li><a class="menu__sublink" href="#faq-qa" data-menu-link data-faq-jump="qa">Q&amp;A</a></li>
+          <li><a class="menu__sublink" href="#faq-safety" data-menu-link data-faq-jump="faq-safety">交易安全須知</a></li>
+          <li><a class="menu__sublink" href="#faq-partners" data-menu-link data-faq-jump="partners">廠商合作</a></li>
+        </ul>
+      </li>
+<!-- menu-faq:end -->
+<li><a class="menu__link" href="#contact" data-menu-link><img class="menu__ico" src="../icons/phone.webp" alt="" width="40" height="40" decoding="async"><span>聯絡</span></a></li></ul></nav>
     <div class="menu__contact" translate="no">
       <a class="btn btn--primary btn--block" href="tel:0983553849"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.6 3.5h2.9l1.5 4.1-2.1 1.5a12 12 0 0 0 6 6l1.5-2.1 4.1 1.5v2.9a2 2 0 0 1-2.2 2A16.4 16.4 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2Z"/></svg><span>撥打 0983-553-849</span></a>
       <a class="btn btn--outline btn--block" href="https://line.me/R/ti/p/@652ddpuz" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 4C7.3 4 3.5 7 3.5 10.8c0 3.3 3 6.1 7 6.7l-.4 2.6 3.7-2.6c3.6-.6 6.7-3.4 6.7-6.7C20.5 7 16.7 4 12 4Z"/><path d="M8 9.3v3h1.6M11.2 9.3v3M13 12.3V9.3l2.1 3V9.3M17.8 9.3h-1.5v3h1.5M16.3 10.8h1.4" stroke-width="1.3" stroke-linecap="round"/></svg><span>加官方 LINE @652ddpuz</span></a>
@@ -1240,6 +1295,16 @@ filt();
 (function(){
   var list=$(".faq-tabs"); if(!list)return;
   var tabs=$$('[role="tab"]',list);
+  var MAP={
+    "tax-calc":{tab:"tools",el:"tax-calc"},
+    "faq-safety":{tab:"qa",el:"faq-safety"},
+    "faq-buy":{tab:"buy",el:"faq"},
+    "faq-rent":{tab:"rent",el:"faq"},
+    "faq-tax":{tab:"tax",el:"faq"},
+    "faq-tools":{tab:"tools",el:"faq"},
+    "faq-qa":{tab:"qa",el:"faq"},
+    "faq-partners":{tab:"partners",el:"faq"}
+  };
   function select(tab,focus){
     tabs.forEach(function(t){
       var on=t===tab;
@@ -1250,20 +1315,37 @@ filt();
     });
     if(focus){ tab.focus(); try{ tab.scrollIntoView({inline:"center",block:"nearest",behavior:reduce?"auto":"smooth"}); }catch(e){} }
   }
+  function headerOffset(){
+    var tb=document.querySelector("[data-topbar]");
+    var h=tb?Math.ceil(tb.getBoundingClientRect().height):64;
+    return h+12;
+  }
+  function scrollToId(id){
+    var el=document.getElementById(id);
+    if(!el)return;
+    var y=el.getBoundingClientRect().top+window.scrollY-headerOffset();
+    window.scrollTo({top:Math.max(0,y),behavior:"auto"});
+  }
+  function jumpFaq(hash,push){
+    if(!hash)return false;
+    hash=String(hash).replace(/^#/,"");
+    var t=MAP[hash];
+    if(!t)return false;
+    var tab=document.getElementById("faq-tab-"+t.tab);
+    if(tab)select(tab);
+    if(push!==false && location.hash!=="#"+hash){
+      try{ history.pushState(null,"","#"+hash); }catch(e){}
+    }
+    requestAnimationFrame(function(){
+      requestAnimationFrame(function(){ scrollToId(t.el); });
+    });
+    return true;
+  }
+  window.jumpFaq=jumpFaq;
   function selectByHash(){
     var h=(location.hash||"").replace(/^#/,"");
-    if(!h)return;
-    if(h==="tax-calc"){
-      var t=document.getElementById("faq-tab-tools");
-      if(t)select(t);
-      var el=document.getElementById("tax-calc");
-      if(el) setTimeout(function(){try{el.scrollIntoView({behavior:reduce?"auto":"smooth",block:"start"});}catch(e){}},40);
-      return;
-    }
-    var m=h.match(/^faq-(buy|rent|tax|tools|qa|partners)$/);
-    if(!m)return;
-    var t=document.getElementById("faq-tab-"+m[1]);
-    if(t){select(t); var sec=document.getElementById("faq"); if(sec) setTimeout(function(){try{sec.scrollIntoView({behavior:reduce?"auto":"smooth",block:"start"});}catch(e){}},40);}
+    if(!h||!MAP[h])return;
+    jumpFaq(h,false);
   }
   tabs.forEach(function(t){
     t.addEventListener("click",function(){select(t)});
@@ -1277,8 +1359,18 @@ filt();
       e.preventDefault(); select(n,true);
     });
   });
+  document.addEventListener("click",function(e){
+    var a=e.target.closest&&e.target.closest("a[href^='#']");
+    if(!a)return;
+    var h=(a.getAttribute("href")||"").replace(/^#/,"");
+    if(!MAP[h])return;
+    e.preventDefault();
+    var delay=a.closest&&a.closest("[data-menu]")?50:0;
+    setTimeout(function(){ jumpFaq(h); },delay);
+  });
   selectByHash();
   addEventListener("hashchange",selectByHash);
+  addEventListener("popstate",selectByHash);
 })();
 
 /* ---------- unsaved-changes guard ---------- */
@@ -1313,6 +1405,40 @@ if(mt&&menu){
     if(e.key==="Tab"){var f=focusables(),first=f[0],last=f[f.length-1]; if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();} else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}}
   });
 }
+
+/* menu-faq:start */
+(function(){
+  function setAcc(btn,open){
+    var sub=document.getElementById(btn.getAttribute("aria-controls"));
+    btn.setAttribute("aria-expanded",open?"true":"false");
+    if(sub)sub.hidden=!open;
+  }
+  $$("[data-menu-acc]").forEach(function(btn){
+    btn.addEventListener("click",function(){
+      setAcc(btn,btn.getAttribute("aria-expanded")!=="true");
+    });
+    btn.addEventListener("keydown",function(e){
+      if(e.key!=="ArrowDown")return;
+      if(btn.getAttribute("aria-expanded")!=="true")setAcc(btn,true);
+      var sub=document.getElementById(btn.getAttribute("aria-controls"));
+      var first=sub&&sub.querySelector("a[href]");
+      if(first){ e.preventDefault(); first.focus(); }
+    });
+  });
+  var drop=$("[data-nav-drop]");
+  if(drop){
+    var dBtn=$(".topnav__btn",drop), dMenu=$(".topnav__menu",drop);
+    var closeDrop=function(){ if(!dBtn||!dMenu)return; dBtn.setAttribute("aria-expanded","false"); dMenu.hidden=true; };
+    var openDrop=function(){ dBtn.setAttribute("aria-expanded","true"); dMenu.hidden=false; };
+    if(dBtn&&dMenu){
+      dBtn.addEventListener("click",function(e){ e.stopPropagation(); dBtn.getAttribute("aria-expanded")==="true"?closeDrop():openDrop(); });
+      document.addEventListener("click",function(e){ if(!drop.contains(e.target))closeDrop(); });
+      document.addEventListener("keydown",function(e){ if(e.key==="Escape")closeDrop(); });
+      $$("a",dMenu).forEach(function(a){ a.addEventListener("click",function(){ closeDrop(); }); });
+    }
+  }
+})();
+/* menu-faq:end */
 
 /* ---------- back to top ---------- */
 var tt=$("[data-totop]");
@@ -1457,6 +1583,6 @@ addEventListener("keydown",function(e){ if(e.key==="Escape"&&!say.hidden){say.hi
 
 </script>
 <script src="../sheet.js?v=20261123c"></script>
-<script src="../tax-calc.js?v=20261201" defer></script>
+<script src="../tax-calc.js?v=20261201b" defer></script>
 </body>
 </html>

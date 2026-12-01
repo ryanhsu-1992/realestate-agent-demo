@@ -374,7 +374,7 @@
     fieldError("txc-sell-agent", "");
     fieldError("txc-buy-agent", "");
     fieldError("txc-cpi", "");
-    if (!(input.price > 0)) {
+    if (String(val("txc-price") || "").trim() !== "" && !(input.price > 0)) {
       fieldError("txc-price", "請填寫成交總價，且必須大於 0。");
       ok = false;
     }
